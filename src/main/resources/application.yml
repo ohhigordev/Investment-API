@@ -1,0 +1,29 @@
+spring:
+  application:
+    name: investment-portfolio-api
+
+  # Configurações do Banco de Dados H2
+  datasource:
+    url: jdbc:h2:mem:investdb
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: admin
+
+  # Configurações do Console do H2 (Acessível via navegador)
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+  # Configurações do Hibernate / JPA
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: update # Cria/Atualiza as tabelas automaticamente
+    show-sql: true # Mostra os comandos SQL no console para estudo
+    properties:
+      hibernate:
+        format_sql: true # Deixa o SQL no console bonitinho/formatado
+
+server:
+  port: 8080
